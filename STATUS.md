@@ -17,6 +17,14 @@
     sticky mobile **call bar**, Footer. Every section funnels to the phone CTA.
   - `.github/workflows/deploy.yml` ready for GitHub Pages.
 
+## Deployed
+- **Live:** https://bartxs.github.io/fifne-miejsce/ (GitHub Pages).
+- Repo: https://github.com/bartxs/fifne-miejsce (public). Owner: `bartxs`.
+- Auto-deploys on every push to `main` via `.github/workflows/deploy.yml`.
+- `astro.config.mjs` set for the project page: `site: bartxs.github.io`,
+  `base: /fifne-miejsce`. If a custom domain is added later, reset base to `/`.
+- Shared with Magda for first-look feedback (2026-06-12).
+
 ## In progress / next
 - **Visual review in browser** — run `npm run dev` and eyeball on mobile +
   desktop. First real design pass: tune hero overlay/contrast, spacing rhythm,
