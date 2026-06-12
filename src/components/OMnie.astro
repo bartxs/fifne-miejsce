@@ -1,0 +1,84 @@
+---
+import { Image } from 'astro:assets';
+import { getPhoto } from '../lib/photos';
+import CallButton from './CallButton.astro';
+import * as omnie from '../../content/omnie.md';
+
+const fm = omnie.frontmatter;
+const { Content } = omnie;
+const portrait = getPhoto(fm.portrait);
+---
+<section class="section omnie" id="o-mnie">
+  <div class="container omnie__grid">
+    <div class="omnie__media reveal">
+      <Image
+        src={portrait}
+        alt={fm.portraitAlt}
+        widths={[480, 720, 960]}
+        sizes="(min-width: 880px) 38vw, 90vw"
+        class="omnie__img"
+      />
+      <span class="omnie__badge script">od 2018</span>
+    </div>
+
+    <div class="omnie__body reveal">
+      <p class="eyebrow">O mnie</p>
+      <h2 class="omnie__heading">{fm.heading}</h2>
+      <hr class="rule-gold" />
+      <div class="omnie__prose">
+        <Content />
+      </div>
+      <p class="omnie__cta-line">{fm.ctaLine}</p>
+      <CallButton />
+    </div>
+  </div>
+</section>
+
+<style>
+  .omnie { background: var(--color-surface-2); }
+  .omnie__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(var(--space-6), 5vw, var(--space-8));
+    align-items: center;
+  }
+  @media (min-width: 880px) {
+    .omnie__grid { grid-template-columns: 0.85fr 1fr; }
+  }
+
+  .omnie__media { position: relative; aspect-ratio: 4 / 5; }
+  .omnie__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+  }
+  .omnie__badge {
+    position: absolute;
+    bottom: -0.6rem;
+    right: -0.4rem;
+    background: var(--c-white);
+    color: var(--color-accent);
+    font-size: 2rem;
+    padding: 0.2rem 1rem;
+    border-radius: var(--radius-pill);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .omnie__heading {
+    font-family: var(--font-script);
+    font-weight: 700;
+    color: var(--color-text);
+    font-size: clamp(2.2rem, 5vw, 3.2rem);
+    line-height: 1;
+    margin-top: var(--space-2);
+  }
+  .omnie__body .rule-gold { margin: var(--space-4) 0; }
+  .omnie__prose { color: var(--color-text); }
+  .omnie__prose :global(p) { margin-bottom: var(--space-4); max-width: 52ch; }
+  .omnie__cta-line {
+    font-weight: 600;
+    margin: var(--space-5) 0 var(--space-4);
+  }
+</style>

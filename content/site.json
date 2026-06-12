@@ -1,0 +1,26 @@
+{
+  "name": "Fifne Miejsce",
+  "tagline": "Paznokcie, rzęsy i brwi — w jednym fifnym miejscu.",
+  "city": "Poznań",
+  "addressLine": "ul. Nowina 12, 60-589 Poznań",
+  "addressShort": "Poznań · Nowina 12",
+  "phoneDisplay": "793 476 702",
+  "phoneIntl": "+48793476702",
+  "since": 2018,
+  "ctaLabel": "Zadzwoń / Umów wizytę",
+  "ctaLabelShort": "Zadzwoń",
+  "bookingNote": "Rezerwacja telefoniczna lub SMS — wybierz, jak Ci wygodniej.",
+  "hours": [
+    { "days": "Poniedziałek – Sobota", "time": "10:00 – 19:00" },
+    { "days": "Niedziela", "time": "nieczynne" }
+  ],
+  "social": {
+    "instagram": { "label": "@fifnemiejsce", "url": "https://instagram.com/fifnemiejsce" },
+    "facebook": { "label": "facebook.com/fifnemiejsce", "url": "https://facebook.com/fifnemiejsce" }
+  },
+  "map": {
+    "embedQuery": "ul.+Nowina+12,+60-589+Pozna%C5%84",
+    "linkUrl": "https://www.google.com/maps/search/?api=1&query=ul.+Nowina+12,+60-589+Pozna%C5%84"
+  },
+  "products": "Pracuję na profesjonalnych produktach Indigo. Salon działa od 2018 roku."
+}

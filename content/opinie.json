@@ -1,0 +1,12 @@
+{
+  "heading": "Opinie klientek",
+  "subheading": "Prawdziwe opinie z Google.",
+  "source": { "label": "Zobacz opinie w Google", "url": "https://www.google.com/maps/search/?api=1&query=Fifne+Miejsce+Pozna%C5%84" },
+  "reviews": [
+    { "name": "Klientka", "stars": 5, "text": "Chyba tylko Pani Magda potrafi zrozumieć moje fanaberie w sprawie paznokci! Polecam serdecznie! 😊" },
+    { "name": "Klientka", "stars": 5, "text": "Najlepsza stylizacja rzęs, piękny efekt, fachowo doradzone i założone!" },
+    { "name": "Klientka", "stars": 5, "text": "Bardzo dobra lokalizacja, wszystko sterylne a usługa pięknie i profesjonalnie wykonana. Polecam." },
+    { "name": "Klientka", "stars": 5, "text": "Elegancki, sterylny salon. Usługa wykonana bardzo profesjonalnie. Jestem mega zadowolona. Polecam." },
+    { "name": "Klientka", "stars": 5, "text": "Super pełen serwis. W jednym salonie robię wszystkie usługi i to na najwyższym poziomie! Pełen profesjonalizm, a do tego świetna atmosfera." }
+  ]
+}

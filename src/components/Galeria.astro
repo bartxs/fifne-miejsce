@@ -1,0 +1,78 @@
+---
+import { Image } from 'astro:assets';
+import galeria from '../../content/galeria.json';
+import site from '../../content/site.json';
+import { getPhoto } from '../lib/photos';
+
+const items = galeria.items.map((it) => ({ ...it, img: getPhoto(it.file) }));
+---
+<section class="section galeria" id="galeria">
+  <div class="container">
+    <header class="galeria__head reveal">
+      <p class="eyebrow">Galeria</p>
+      <h2 class="section-title">{galeria.heading}</h2>
+      <hr class="rule-gold" />
+      <p class="lead">{galeria.subheading}</p>
+    </header>
+
+    <div class="galeria__grid">
+      {items.map((it) => (
+        <figure class="galeria__item reveal">
+          <Image
+            src={it.img}
+            alt={it.alt}
+            widths={[320, 480, 640]}
+            sizes="(min-width: 1040px) 24vw, (min-width: 640px) 45vw, 90vw"
+            loading="lazy"
+            class="galeria__img"
+          />
+        </figure>
+      ))}
+    </div>
+
+    <p class="galeria__more reveal">
+      <a href={site.social.instagram.url} target="_blank" rel="noopener">
+        {galeria.instagramNote} ↗
+      </a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .galeria__head { max-width: 42rem; margin-bottom: var(--space-7); }
+  .galeria__head .rule-gold { margin: var(--space-4) 0; }
+
+  .galeria__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-3);
+  }
+  @media (min-width: 640px) {
+    .galeria__grid { grid-template-columns: repeat(3, 1fr); gap: var(--space-4); }
+  }
+  @media (min-width: 1040px) {
+    .galeria__grid { grid-template-columns: repeat(4, 1fr); }
+  }
+
+  .galeria__item {
+    margin: 0;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    aspect-ratio: 1 / 1;
+  }
+  .galeria__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .8s var(--ease);
+  }
+  .galeria__item:hover .galeria__img { transform: scale(1.05); }
+
+  .galeria__more {
+    margin-top: var(--space-6);
+    text-align: center;
+    font-weight: 600;
+  }
+  .galeria__more a { border-bottom: 2px solid var(--c-gold); padding-bottom: 2px; }
+</style>

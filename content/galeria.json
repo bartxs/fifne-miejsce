@@ -1,0 +1,21 @@
+{
+  "heading": "Galeria",
+  "subheading": "Wybrane prace — paznokcie, rzęsy i brwi.",
+  "instagramNote": "Więcej na Instagramie @fifnemiejsce",
+  "heroImage": "magdainfrontofsalon.jpg",
+  "heroImageAlt": "Magda przed salonem Fifne Miejsce w Poznaniu",
+  "items": [
+    { "file": "1.jpg", "alt": "Stylizacja paznokci — Fifne Miejsce" },
+    { "file": "2.jpg", "alt": "Stylizacja paznokci — Fifne Miejsce" },
+    { "file": "3.jpg", "alt": "Stylizacja paznokci — Fifne Miejsce" },
+    { "file": "4.jpg", "alt": "Stylizacja paznokci — Fifne Miejsce" },
+    { "file": "5.jpg", "alt": "Stylizacja paznokci — Fifne Miejsce" },
+    { "file": "6.jpg", "alt": "Stylizacja paznokci — Fifne Miejsce" },
+    { "file": "7.jpg", "alt": "Stylizacja paznokci — Fifne Miejsce" },
+    { "file": "8.jpg", "alt": "Stylizacja paznokci — Fifne Miejsce" },
+    { "file": "9.jpg", "alt": "Stylizacja paznokci — Fifne Miejsce" },
+    { "file": "10.jpg", "alt": "Stylizacja paznokci — Fifne Miejsce" },
+    { "file": "11.jpg", "alt": "Stylizacja paznokci — Fifne Miejsce" },
+    { "file": "12.jpg", "alt": "Stylizacja paznokci — Fifne Miejsce" }
+  ]
+}

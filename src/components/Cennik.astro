@@ -1,0 +1,140 @@
+---
+import cennik from '../../content/cennik.json';
+import CallButton from './CallButton.astro';
+---
+<section class="section cennik" id="uslugi">
+  <div class="container">
+    <header class="cennik__head reveal">
+      <p class="eyebrow">Usługi</p>
+      <h2 class="section-title">Cennik</h2>
+      <hr class="rule-gold" />
+      <p class="lead cennik__intro">{cennik.intro}</p>
+    </header>
+
+    <div class="cennik__grid">
+      {cennik.groups.map((group) => (
+        <article class="card reveal">
+          <h3 class="card__title">{group.title}</h3>
+          <ul class="price-list">
+            {group.services.map((s) => (
+              <li class="price-row">
+                <span class="price-row__name">{s.name}</span>
+                <span class="price-row__dots" aria-hidden="true"></span>
+                <span class="price-row__price">{s.price}</span>
+              </li>
+            ))}
+          </ul>
+
+          {group.addons.length > 0 && (
+            <div class="addons">
+              <p class="addons__label">Dodatki</p>
+              <ul class="addons__list">
+                {group.addons.map((a) => (
+                  <li class="addons__row">
+                    <span>{a.name}</span>
+                    <span class="addons__price">{a.price}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </article>
+      ))}
+    </div>
+
+    <div class="cennik__cta reveal">
+      <p>Nie wiesz, co wybrać? Zadzwoń — doradzę i umówimy termin.</p>
+      <CallButton />
+    </div>
+  </div>
+</section>
+
+<style>
+  .cennik__head { max-width: 42rem; margin-bottom: var(--space-7); }
+  .cennik__head .rule-gold { margin: var(--space-4) 0; }
+  .cennik__intro { margin-top: var(--space-2); }
+
+  .cennik__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+    align-items: start;
+  }
+  @media (min-width: 720px) {
+    .cennik__grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (min-width: 1040px) {
+    .cennik__grid { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  .card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: clamp(var(--space-5), 3vw, var(--space-6));
+    box-shadow: var(--shadow-sm);
+    height: 100%;
+  }
+  .card__title {
+    font-size: var(--fs-600);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    padding-bottom: var(--space-3);
+    border-bottom: 2px solid var(--c-blush);
+    margin-bottom: var(--space-4);
+  }
+
+  .price-list { list-style: none; padding: 0; display: grid; gap: var(--space-3); }
+  .price-row {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-2);
+    font-size: var(--fs-400);
+  }
+  .price-row__name { color: var(--color-text); }
+  .price-row__dots {
+    flex: 1;
+    border-bottom: 1px dotted var(--color-border);
+    transform: translateY(-3px);
+  }
+  .price-row__price {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 1.1rem;
+    white-space: nowrap;
+    color: var(--color-text);
+  }
+
+  .addons {
+    margin-top: var(--space-5);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border);
+  }
+  .addons__label {
+    font-size: var(--fs-300);
+    font-weight: 600;
+    letter-spacing: var(--tracking-caps);
+    text-transform: uppercase;
+    color: var(--c-gold);
+    margin-bottom: var(--space-3);
+  }
+  .addons__list { list-style: none; padding: 0; display: grid; gap: var(--space-2); }
+  .addons__row {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-3);
+    font-size: var(--fs-300);
+    color: var(--color-text-muted);
+  }
+  .addons__price { white-space: nowrap; font-weight: 600; color: var(--color-text); }
+
+  .cennik__cta {
+    margin-top: var(--space-7);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+    text-align: center;
+  }
+  .cennik__cta p { font-size: var(--fs-500); color: var(--color-text-muted); }
+</style>

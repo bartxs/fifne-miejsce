@@ -1,0 +1,45 @@
+---
+import site from '../../content/site.json';
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <span class="footer__heart" aria-hidden="true">♥</span>
+      <span class="footer__name">{site.name}</span>
+    </div>
+    <p class="footer__meta">
+      {site.addressLine} · <a href={`tel:${site.phoneIntl}`}>{site.phoneDisplay}</a>
+    </p>
+    <p class="footer__social">
+      <a href={site.social.instagram.url} target="_blank" rel="noopener">{site.social.instagram.label}</a>
+    </p>
+    <p class="footer__copy">© {year} {site.name}. Salon urody w {site.city}.</p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--c-charcoal);
+    color: color-mix(in srgb, var(--c-white) 85%, transparent);
+    padding-block: var(--space-7);
+    /* clear the mobile call bar */
+    padding-bottom: calc(var(--space-7) + 4.5rem);
+  }
+  @media (min-width: 720px) { .footer { padding-bottom: var(--space-7); } }
+
+  .footer__inner { display: grid; gap: var(--space-3); text-align: center; }
+  .footer__brand {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    justify-content: center;
+    font-family: var(--font-script);
+    font-size: 2rem;
+    color: var(--c-white);
+  }
+  .footer__heart { color: var(--c-pink); font-size: 1.3rem; }
+  .footer__meta a, .footer__social a { border-bottom: 1px solid rgba(255,255,255,.3); }
+  .footer__meta a:hover, .footer__social a:hover { border-bottom-color: var(--c-pink); }
+  .footer__copy { font-size: var(--fs-300); color: color-mix(in srgb, var(--c-white) 60%, transparent); }
+</style>

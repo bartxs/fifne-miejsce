@@ -1,0 +1,51 @@
+{
+  "intro": "Pełny cennik. Ceny zabiegów podstawowych; modyfikatory (np. zdobienia) doliczane są do usługi.",
+  "groups": [
+    {
+      "id": "paznokcie",
+      "title": "Paznokcie / Pedicure",
+      "services": [
+        { "name": "Manicure hybrydowy", "price": "150 zł" },
+        { "name": "Przedłużanie żelowe", "price": "230 zł" },
+        { "name": "Uzupełnienie żelowe", "price": "170 zł" },
+        { "name": "Pedicure", "price": "120 zł" },
+        { "name": "Pedicure z hybrydą", "price": "190 zł" }
+      ],
+      "addons": [
+        { "name": "Stylizacja babyboomer", "price": "+10 zł" },
+        { "name": "Stylizacja french manicure", "price": "+20 zł" },
+        { "name": "Efekty: syrenka, glammer itd.", "price": "+10 zł" },
+        { "name": "Cyrkonie Swarovskiego", "price": "+0,50 gr/szt." },
+        { "name": "Zdobienia ręcznie malowane", "price": "od 10 do 20 zł" },
+        { "name": "Rekonstrukcja paznokcia złamanego", "price": "+30 zł" }
+      ]
+    },
+    {
+      "id": "rzesy-brwi",
+      "title": "Rzęsy / Brwi",
+      "services": [
+        { "name": "Przedłużanie rzęs 1:1", "price": "200 zł" },
+        { "name": "Uzupełnienie rzęs 1:1", "price": "170 zł" },
+        { "name": "Przedłużanie rzęs 2D, 3D", "price": "230 zł" },
+        { "name": "Uzupełnienie rzęs 2–3D", "price": "190 zł" },
+        { "name": "Przedłużanie rzęs 4–5D", "price": "250 zł" },
+        { "name": "Uzupełnienie rzęs 4–5D", "price": "210 zł" },
+        { "name": "Laminacja rzęs", "price": "170 zł" },
+        { "name": "Ściągnięcie rzęs", "price": "60 zł" },
+        { "name": "Laminacja brwi", "price": "130 zł" },
+        { "name": "Architektura brwi", "price": "120 zł" }
+      ],
+      "addons": []
+    },
+    {
+      "id": "makijaz-permanentny",
+      "title": "Makijaż permanentny",
+      "services": [
+        { "name": "Permanent make up — metoda pudrowa", "price": "800 zł" },
+        { "name": "Dopigmentowanie (do 8 tygodni)", "price": "180 zł" },
+        { "name": "Dopigmentowanie (po 12 miesiącach)", "price": "400 zł" }
+      ],
+      "addons": []
+    }
+  ]
+}

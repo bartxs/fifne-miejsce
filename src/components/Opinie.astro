@@ -1,0 +1,61 @@
+---
+import opinie from '../../content/opinie.json';
+
+const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(Math.max(0, 5 - n));
+---
+<section class="section opinie" id="opinie">
+  <div class="container">
+    <header class="opinie__head reveal">
+      <p class="eyebrow">Opinie</p>
+      <h2 class="section-title">{opinie.heading}</h2>
+      <hr class="rule-gold" />
+      <p class="lead">{opinie.subheading}</p>
+    </header>
+
+    <div class="opinie__grid">
+      {opinie.reviews.map((r) => (
+        <blockquote class="quote reveal">
+          <div class="quote__stars" aria-label={`${r.stars} na 5 gwiazdek`}>{stars(r.stars)}</div>
+          <p class="quote__text">{r.text}</p>
+          <footer class="quote__name">— {r.name}</footer>
+        </blockquote>
+      ))}
+    </div>
+
+    <p class="opinie__source reveal">
+      <a href={opinie.source.url} target="_blank" rel="noopener">{opinie.source.label} ↗</a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .opinie { background: var(--color-surface-2); }
+  .opinie__head { max-width: 42rem; margin-bottom: var(--space-7); }
+  .opinie__head .rule-gold { margin: var(--space-4) 0; }
+
+  .opinie__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+  @media (min-width: 720px) { .opinie__grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1040px) { .opinie__grid { grid-template-columns: repeat(3, 1fr); } }
+
+  .quote {
+    margin: 0;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  .quote__stars { color: var(--c-gold); letter-spacing: 2px; font-size: 1.05rem; }
+  .quote__text { font-size: var(--fs-500); line-height: 1.5; color: var(--color-text); }
+  .quote__name { font-weight: 600; color: var(--color-text-muted); }
+
+  .opinie__source { margin-top: var(--space-6); text-align: center; font-weight: 600; }
+  .opinie__source a { border-bottom: 2px solid var(--c-gold); padding-bottom: 2px; }
+</style>

@@ -1,0 +1,41 @@
+---
+import site from '../../content/site.json';
+---
+<div class="callbar" aria-hidden="false">
+  <a href={`tel:${site.phoneIntl}`} class="callbar__btn">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/>
+    </svg>
+    <span>{site.ctaLabelShort} · {site.phoneDisplay}</span>
+  </a>
+</div>
+
+<style>
+  .callbar {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 60;
+    padding: var(--space-3) var(--space-4) calc(var(--space-3) + env(safe-area-inset-bottom));
+    background: color-mix(in srgb, var(--c-blush-mist) 92%, transparent);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--color-border);
+  }
+  .callbar__btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    width: 100%;
+    font-weight: 700;
+    color: var(--color-on-cta);
+    background: var(--color-cta);
+    padding: var(--space-4);
+    border-radius: var(--radius-pill);
+    box-shadow: var(--shadow-cta);
+  }
+  .callbar__btn svg { width: 1.15em; height: 1.15em; }
+
+  /* Phone-first: only show the bottom bar on small screens. */
+  @media (min-width: 720px) { .callbar { display: none; } }
+</style>
